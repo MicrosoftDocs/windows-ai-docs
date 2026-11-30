@@ -1,7 +1,7 @@
 ---
 title: Capture Windows ML logs
 description: Learn how to capture and analyze Windows ML diagnostic logs using Event Tracing for Windows (ETW) to debug model loading, execution provider selection, and inference issues.
-ms.date: 11/11/2026
+ms.date: 11/12/2026
 ms.topic: how-to
 ---
 
@@ -224,7 +224,9 @@ EP Device Usage (2024/01/15 10:30:45.600):
     Assigned Nodes = 1
 ```
 
-Shows the device (NPU, GPU, or CPU) that each execution provider uses in a session, and how many model nodes it was assigned. Requires ONNX Runtime 1.27 or later.
+Lists each execution provider's devices (NPU, GPU, or CPU) in a session. Requires ONNX Runtime 1.27 or later.
+
+`Assigned Nodes` is the provider-wide total, not a per-device count. When a provider exposes multiple devices, each device entry repeats that total. Count each provider only once; summing its device entries double-counts nodes. These entries don't establish how the provider's nodes are split across its devices.
 
 #### CPU fallback
 
@@ -243,6 +245,8 @@ Summarizes the EP device usage entries for each session:
 | `FULL` | All nodes ran on the CPU, although a GPU or NPU was requested. |
 | `N/A` | The session uses only CPU execution providers, and the trace shows no GPU or NPU request. |
 | `UNKNOWN` | The trace doesn't show how many nodes ran on the CPU. |
+
+The script counts each provider once when calculating CPU fallback. If a provider with assigned nodes exposes both CPU and accelerator devices, the result is `UNKNOWN` because its node count doesn't identify how many nodes ran on each device.
 
 #### Registered providers
 
