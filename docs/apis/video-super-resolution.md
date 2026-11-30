@@ -4,7 +4,7 @@ description: Learn how Windows App SDK video super resolution upscales video fra
 author: GrantMeStrength
 ms.author: jken
 ms.topic: get-started
-ms.date: 11/25/2026
+ms.date: 11/27/2026
 dev_langs:
 - csharp
 - cpp
@@ -15,6 +15,8 @@ dev_langs:
 Video super resolution (VSR) lets your app upscale video frames with `VideoScaler`. Create a scaler once for each stream with `VideoScaler.CreateAsync()`, then reuse it for subsequent frames. The default is face-focused enhancement with automatic device and quality selection.
 
 Use `Scale` for supported Direct3D 11 surfaces or `ScaleImageBuffer` for RGB/BGR image buffers. Provide an output resource at the resolution your app needs.
+
+For detailed scenario, model, hardware, performance, region, and color guidance, see [Device selection and performance](video-super-resolution-device-selection.md).
 
 > [!div class="button"]
 > [Try video super resolution in AI Dev Gallery](aidevgallery://apis/1698eb3d-6c4f-4de0-aab8-72edca349eec?src=docs)
@@ -52,40 +54,10 @@ The following table describes each processing scenario. FaceFocused / Talking He
 
 ## Device selection and fallback
 
-For streaming, VSR selects the device first and the quality level second. It makes both choices once, when you create the instance. The public VSR API defaults to FaceFocused / Talking Head, `Automatic` device selection, and `Automatic` quality.
+<a id="device-order-by-scenario"></a>
+<a id="talking-head-models-by-device-and-quality"></a>
 
-Use `Automatic` when your app can run on any device supported by the requested scenario. During creation, the scaler attempts device selection in the scenario-specific order below. It doesn't benchmark devices to select the fastest device, the lowest power consumption, or the highest quality. If you request a specific device and that device can't support the request, creation fails instead of switching devices. Quality fallback can still occur on the explicitly requested device.
-
-Because device selection comes first, a usable WODQ NPU model takes priority over a higher-quality CPU implementation. After initialization, a frame failure, a slow frame, or a missed application deadline doesn't automatically switch the instance's device or model.
-
-### Device order by scenario
-
-| Scenario | When to use it | Automatic device order | Explicit device requests |
-|---|---|---|---|
-| `FaceFocused` (default) | Make the speaker's face clearer in a video call or recorded presentation. This is the default when you call `VideoScaler.CreateAsync()` without options. | NPU, then GPU, then CPU | NPU, GPU, or CPU, if eligible |
-| `TextFocused` | Improve the clarity of camera-captured text and fine edges, such as writing on a whiteboard or print on a document. | GPU, then CPU | GPU or CPU, if eligible; NPU isn't supported |
-| `Gaming` | Upscale a lower-resolution game stream on the viewer's device. Creation fails if no supported GPU is available. | GPU only | GPU only; CPU and NPU aren't supported, and there's no CPU fallback |
-| `Stabilization` | Reduce camera shake rather than enhance detail. Submit full frames in order and use a separate scaler for each independent stream because stabilization retains frame history. | CPU only | CPU only; GPU and NPU aren't supported |
-
-Fallback stays within the requested scenario: `TextFocused` doesn't switch to a `FaceFocused` model, `Gaming` doesn't fall back to CPU processing, and `Stabilization` doesn't substitute a super resolution model.
-
-If your app explicitly requests `Gpu` and no GPU qualifies, creation fails rather than silently switching to CPU processing. A `TextFocused` app that permits CPU processing can use `Automatic`. A `Gaming` app must handle GPU unavailability because that scenario has no CPU implementation.
-
-### Talking Head models by device and quality
-
-For `FaceFocused`, device preference takes precedence over quality preference: the scaler considers a device, then attempts the applicable models on that device in preference order. The table shows the current choices. Model names describe implementations; they aren't API values an app can request.
-
-| Quality request | NPU | GPU | CPU |
-|---|---|---|---|
-| `Automatic` / `FavorPerformance` | WODQ | Spatial SR | CPU ONNX SR |
-| `FavorQuality` | M8 (higher quality), then WODQ | Spatial SR at the available quality tier | Native SR, then CPU ONNX SR |
-
-With automatic device selection, the scaler tries these options during initialization, skipping ineligible devices and stopping when a model initializes successfully:
-
-- **Automatic or FavorPerformance:** NPU WODQ, then GPU Spatial SR, then CPU ONNX SR.
-- **FavorQuality:** NPU M8, then NPU WODQ, then GPU Spatial SR, then native CPU SR, then CPU ONNX SR.
-
-A quality preference doesn't guarantee a particular model, output quality, or frame rate.
+Selection happens once at creation and stays within the requested scenario. For the scenario-specific device order, explicit-device failure behavior, and model choices by quality preference, see [Device selection and fallback](video-super-resolution-device-selection.md#device-selection-and-fallback).
 
 ## Supported hardware
 
@@ -110,22 +82,22 @@ The following resolution and frame-rate guidance applies to face-focused VSR. Fr
 
 ## GPU requirements
 
-The installed driver must expose native 16-bit floating-point (FP16) shader operations, and the GPU must have at least **512** driver-reported total lanes (`TotalLaneCount`). Meeting these requirements establishes GPU eligibility but doesn't guarantee a particular frame rate. GPUs below the minimum lane count don't qualify, even if they support native FP16 shader operations.
+GPU eligibility requires native 16-bit floating-point (FP16) shader operations and at least **512** driver-reported total lanes (`TotalLaneCount`); eligibility doesn't guarantee a particular frame rate. See [GPU requirements](video-super-resolution-device-selection.md#gpu-requirements).
 
 ## Recommended CPU specifications
 
 Use the SDK's deployment model for runtime and model assets. On CPU devices, actual performance depends on the device, scenario, and available models.
 
-When `FaceFocused` with `FavorQuality` or `TextFocused` uses native CPU inference, the scaler limits the number of threads it can use based on the input frame's pixel count. Smaller frames have a lower limit; larger frames can use more threads. The frame-size thresholds and thread limits depend on the CPU backend.
-
 CPU processing is supported on systems with **12 logical processors**. For better performance, we recommend **16 or more logical processors**. Neither count is a minimum requirement or a guarantee of how many threads the scaler will use.
+
+For input-frame-size-dependent thread limits, see [CPU threading and hardware recommendations](video-super-resolution-device-selection.md#cpu-threading-and-hardware-recommendations).
 
 > [!NOTE]
 > `GetReadyState()` is an optional capability check, not model or device preparation. It doesn't load models, initialize the requested device, or guarantee that creation or frame processing will succeed. The CPU check is a performance recommendation, not an API eligibility test; use it to guide UX choices and handle creation and processing failures separately.
 
 ## Choose a resolution for your video stream
 
-The performance impact of changing input or output resolution depends on the selected model and device. Reducing either resolution may improve end-to-end frame time, but doesn't necessarily reduce inference work. Choose dimensions that meet your app's quality requirements and measure performance on representative devices.
+For model- and device-dependent performance considerations, see [Choose a resolution for your video stream](video-super-resolution-device-selection.md#choose-a-resolution-for-your-video-stream).
 
 ## Create a VideoScaler session
 
@@ -180,16 +152,7 @@ Stabilization is CPU-only and requires full-frame processing with dimensions of 
 
 ### Per-frame color options
 
-`VideoScalerOptions` adds properties that describe the color encoding of NV12 input frames.
-
-| Property | Values | Default | Description |
-|---|---|---|---|
-| `InputColorRange` | `Full`, `Limited` | `Full` | The quantization range of the NV12 input. |
-| `InputColorMatrix` | `Bt601`, `Bt709` | `Bt601` | The YUV-to-RGB conversion matrix of the NV12 input. |
-
-Null frame options mean full-frame processing with Full-range BT.601 defaults. Set the color properties to match the actual NV12 source; RGB/BGR `ImageBuffer` data is full-range.
-
-NV12 output inherits the declared input range and matrix, while RGB-family output is full-range. There is no separate output color setting. These options don't independently select HDR transfer functions or gamut conversion. If a required color conversion fails, the frame operation fails.
+Use `VideoScalerOptions` to describe the color encoding of NV12 input frames. For property values, defaults, and output color behavior, see [Color](video-super-resolution-device-selection.md#color).
 
 ### Example
 
@@ -230,11 +193,11 @@ catch (Exception ex)
 
 `Scale` processes supported Direct3D 11 surfaces, and `ScaleImageBuffer` processes RGB/BGR image buffers. Both process frames synchronously; asynchronous creation doesn't make frame processing asynchronous. Prefer `Scale` when frames already reside in D3D11 textures, without converting them to an intermediate `ImageBuffer`. This doesn't guarantee zero-copy processing or the same transfer cost on every device.
 
-Allocate the output surface or image buffer at the final resolution your app needs. The scaler writes the processed frame directly to that resource; you don't need an intermediate 2x image. Use valid dimensions, formats, row strides, and buffer capacities, and keep both input and output resources alive until the call returns. Padded rows are supported when described correctly.
+For output allocation and region validation, see [Output size and regions of interest](video-super-resolution-device-selection.md#output-size-and-regions-of-interest). Use valid dimensions, formats, row strides, and buffer capacities, and keep both input and output resources alive until the call returns. Padded rows are supported when described correctly.
 
 For surface processing, use different input and output texture resources. NV12 dimensions must be even, and output surfaces must be writable. Mip chains, texture arrays, and multisampling aren't supported; BGRA output is opaque, and the unused BGRX byte is also set to 255.
 
-`VideoScalerOptions.RegionsOfInterest` contains input-coordinate rectangles, even when the output resolution differs. Each rectangle must have a positive width and height and fit entirely inside the input frame. An empty collection means full-frame processing; invalid regions are rejected rather than clipped. Stabilization supports only full-frame processing.
+Configure `VideoScalerOptions.RegionsOfInterest` when processing selected regions rather than the full frame.
 
 Each frame call returns a `VideoScalerResult`. Use the output only when its `Status` is `VideoScalerStatus.Success`.
 
@@ -477,5 +440,6 @@ The default `FaceFocused` scenario is designed for video calling, conferencing, 
 
 ## See also
 
+- [Device selection and performance](video-super-resolution-device-selection.md)
 - [Explore and export samples with AI Dev Gallery](../ai-dev-gallery/index.md)
 - [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)

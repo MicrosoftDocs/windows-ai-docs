@@ -1,7 +1,7 @@
 ---
 title: Windows API troubleshooting
 description: Troubleshooting Windows AI API configuration, features, and functionality
-ms.date: 11/25/2026
+ms.date: 11/27/2026
 ms.topic: overview
 no-loc: [Windows AI APIs, APIs, Foundry Toolkit, Studio Effects, Recall, Text Recognition, ONNX Runtime]
 ---
@@ -26,7 +26,7 @@ Windows AI APIs support different hardware depending on the API. See the [suppor
 | Phi Silica | Copilot+ PC (NPU) or a Windows 11 device with a supported GPU (NVIDIA RTX 30 series and newer with 6+ GB vRAM; AMD Radeon with latest driver) |
 | Text Recognition (OCR) | Copilot+ PC (NPU) |
 | Speech Recognition | Copilot+ PC (NPU) or a device meeting recommended CPU specifications |
-| Video Super Resolution | Copilot+ PC (NPU), a device with a supported GPU, or a CPU device, depending on the scenario. See [device selection and fallback](video-super-resolution.md#device-selection-and-fallback); CPU recommendations apply to CPU-supported scenarios. |
+| Video Super Resolution | Copilot+ PC (NPU), a device with a supported GPU, or a CPU device, depending on the scenario. See [device selection and fallback](video-super-resolution-device-selection.md#device-selection-and-fallback); CPU recommendations apply to CPU-supported scenarios. |
 | Imaging APIs | Copilot+ PC (NPU) |
 
 For NPU-accelerated features, see [Copilot+ PCs developer guide](../npu-devices/index.md) for a list of recommended devices.
@@ -90,15 +90,15 @@ Phi Silica GPU support requires NVIDIA GPUs (RTX 30 series and newer with 6+ GB 
 
 VSR selects its device first and quality level second, once at creation. Automatic selection uses a fixed NPU, then GPU, then CPU priority among devices supported by the scenario, not a benchmark of speed, power, or quality. An explicit unsupported device request fails creation rather than switching devices; quality fallback can still occur on the requested device.
 
-A later frame failure, slow frame, or missed application deadline doesn't automatically switch the instance's device or model. Gaming SR has no CPU fallback, and scenarios don't fall back into each other. See [VSR device selection and fallback](video-super-resolution.md#device-selection-and-fallback) for the scenario and model orders.
+A later frame failure, slow frame, or missed application deadline doesn't automatically switch the instance's device or model. Gaming SR has no CPU fallback, and scenarios don't fall back into each other. See [VSR device selection and fallback](video-super-resolution-device-selection.md#device-selection-and-fallback) for the scenario and model orders.
 
-For GPU processing, verify support for native FP16 shader operations and a driver-reported total lane count of at least 512. A GPU below that lane count isn't eligible even if it supports native FP16. See [VSR GPU requirements](video-super-resolution.md#gpu-requirements).
+For GPU processing, verify support for native FP16 shader operations and a driver-reported total lane count of at least 512. A GPU below that lane count isn't eligible even if it supports native FP16. See [VSR GPU requirements](video-super-resolution-device-selection.md#gpu-requirements).
 
 ### CPU troubleshooting (Video Super Resolution, Speech Recognition)
 
-For CPU-supported VSR scenarios in Windows App SDK **2.6.6-experimental**, CPU processing is supported on systems with **12 logical processors**, and **16 or more** are recommended for better performance. Neither count is a minimum requirement or a guarantee of how many threads the scaler uses. Native CPU inference thread limits depend on input pixel count and the CPU backend; see [VSR CPU guidance](video-super-resolution.md#recommended-cpu-specifications).
+For CPU-supported VSR scenarios in Windows App SDK **2.6.6-experimental**, CPU processing is supported on systems with **12 logical processors**, and **16 or more** are recommended for better performance. Neither count is a minimum requirement or a guarantee of how many threads the scaler uses. Native CPU inference thread limits depend on input pixel count and the CPU backend; see [VSR CPU guidance](video-super-resolution-device-selection.md#cpu-threading-and-hardware-recommendations).
 
-Speech Recognition separately recommends at least **4 physical cores**, a **3 GHz or higher base clock**, and **32 MB or more of L3 cache**. If you see slow performance, stutters, or reduced quality during CPU processing, measure performance on representative devices and consult the relevant API's guidance. See [VSR resolution and performance](video-super-resolution.md#choose-a-resolution-for-your-video-stream) and [Speech Recognition CPU specifications](speech-recognition.md#recommended-cpu-specifications).
+Speech Recognition separately recommends at least **4 physical cores**, a **3 GHz or higher base clock**, and **32 MB or more of L3 cache**. If you see slow performance, stutters, or reduced quality during CPU processing, measure performance on representative devices and consult the relevant API's guidance. See [VSR resolution and performance](video-super-resolution-device-selection.md#choose-a-resolution-for-your-video-stream) and [Speech Recognition CPU specifications](speech-recognition.md#recommended-cpu-specifications).
 
 The VSR model ships with the Windows App SDK and is not separately downloadable; if VSR fails to initialize, check the [VSR documentation](video-super-resolution.md) for supported resolution and format constraints rather than model state.
 
