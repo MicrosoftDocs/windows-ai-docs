@@ -78,7 +78,11 @@ items:
           - name: Tutorial
             href: ./apis/text-recognition-tutorial.md
         - name: Video Super Resolution (VSR)
-          href: ./apis/video-super-resolution.md
+          items:
+          - name: Overview
+            href: ./apis/video-super-resolution.md
+          - name: Device selection and performance
+            href: ./apis/video-super-resolution-device-selection.md
         - name: Content Moderation
           href: ./apis/content-moderation.md
         - name: Troubleshooting
