@@ -1,13 +1,17 @@
 ---
 title: Troubleshoot execution provider download issues with Windows ML
 description: Learn how to troubleshoot common issues when downloading and registering AI execution providers using Windows Machine Learning (ML).
-ms.date: 11/02/2026
+author: GrantMeStrength
+ms.author: jken
+ms.date: 11/10/2026
 ms.topic: concept-article
 ---
 
 # Troubleshoot execution provider download issues with Windows ML
 
 The mechanism that Windows ML uses to acquire execution providers changed in [version 2.5.96 and greater of Windows ML](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.96). We highly recommend developers [update to the latest version of Windows ML](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning), or at least use [version 2.5.96 or greater](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.96) to ensure the most reliable EP acquisition experience.
+
+Hardware-optimized EPs acquired through the Windows ML catalog require Windows 11, version 24H2 (build 26100) or later. For hardware and driver requirements, see [Windows ML execution providers](supported-execution-providers.md).
 
 ## [Windows ML 2.5.96 or greater](#tab/winml-post-2-5)
 
@@ -47,6 +51,8 @@ In some cases, enterprise policies may prevent execution providers from being do
 
 If your issue wasn't resolved with the above suggestions, then you can file a report through Feedback Hub.
 
+Before you submit, [prepare a Windows ML runtime report](../get-help.md#prepare-a-windows-ml-runtime-report) with your package versions, error details, and reproduction steps.
+
 1. Launch Feedback Hub.
    - Select Start, enter Feedback Hub in the search bar, and select the Feedback Hub app from the list.
 2. Select "Report a problem".
@@ -56,5 +62,6 @@ If your issue wasn't resolved with the above suggestions, then you can file a re
 
 ## See also
 
+- [Get help with Windows ML](../get-help.md)
 - [Install Windows ML EPs](initialize-execution-providers.md)
 - [Get started with Windows ML](get-started.md)
