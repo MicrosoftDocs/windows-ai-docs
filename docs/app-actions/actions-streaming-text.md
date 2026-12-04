@@ -4,7 +4,7 @@ description: Learn how to return streaming text with App Actions on Windows.
 author: drewbatgit
 ms.author: jken
 ms.topic: how-to
-ms.date: 10/14/2026
+ms.date: 12/04/2026
 
 #customer intent: As a developer, I want implement an App Action for Windows so that I can provide a unit of functionality that can be accessed from the App Actions on Windows ecosystem.
 
@@ -107,7 +107,7 @@ When you build your solution, the code generation feature will generate the foll
       ],
       "invocation": {
         "type": "COM",
-        "clsid": "11112222-bbbb-3333-cccc-4444dddd5555"
+        "clsid": "00001111-aaaa-2222-bbbb-3333cccc4444"
       }
     }
   ]
@@ -201,7 +201,7 @@ Using **IActionProvider** directly means that you need to manually create your a
       ],
       "invocation": {
         "type": "COM",
-        "clsid": "11112222-bbbb-3333-cccc-4444dddd5555"
+        "clsid": "00001111-aaaa-2222-bbbb-3333cccc4444"
       }
     }
   ]

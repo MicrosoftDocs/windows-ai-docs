@@ -2,7 +2,7 @@
 title: App Actions on Windows Overview
 description: Learn about App Actions on Windows, a framework that allows Windows apps to implement and register units of behavior that can be accessed from other apps and experiences, seamlessly integrating into user workflows.
 ms.topic: concept-article
-ms.date: 10/14/2026
+ms.date: 12/04/2026
 dev_langs:
 - csharp
 ---
@@ -17,7 +17,7 @@ An App Action is an atomic unit of functionality. Apps build and register action
 
 ### App Action implementation
 
-Actions can be implemented by handling URI launch activation or through COM activation by implementing the **IActionProvider** interface. For a walkthrough of implementing a simple app action provider using URI activation, see [Get started with App Actions on Windows](actions-get-started.md).
+Actions can be implemented by handling URI launch activation or through COM activation by implementing the **IActionProvider** interface. For a walkthrough of implementing a simple app action provider using COM activation, see [Get started with App Actions on Windows](actions-get-started.md).
 
 Apps must have package identity in order to register an app action. The MSIX package manifest provides metadata about the actions that are supported by the provider app. For more information on the app package manifest syntax for App Action registration, see [Windows App Action provider package manifest XML format](actions-provider-manifest.md).
 

@@ -2,7 +2,7 @@
 title: Get started with App Actions on Windows
 description: Learn how to create a provider app for App Actions on Windows.
 ms.topic: how-to
-ms.date: 10/14/2026
+ms.date: 12/04/2026
 
 #customer intent: As a developer, I want implement an App Action for Windows so that I can provide a unit of functionality that can be accessed from the App Actions on Windows ecosystem.
 
@@ -303,7 +303,7 @@ After building your project you can view the generated `registration.json` file 
       ],
       "invocation": {
         "type": "COM",
-        "clsid": "11112222-bbbb-3333-cccc-4444dddd5555"
+        "clsid": "00001111-aaaa-2222-bbbb-3333cccc4444"
       }
     }
   ]
@@ -312,11 +312,11 @@ After building your project you can view the generated `registration.json` file 
 
 ### Update the **CLSID** in the app package manifest file
 
-The first time you build your action provider app, you will get the warning: `warning WASDK0012: The Action Provider type ExampleAppActionProvider.MyActionsProvider is not registering a ComServer with Class Id '00000000-0000-0000-0000-0000000'`. This is because the auto-generated `registration.json` file declares the **clsid** of the COM server for the action with a unique GUID. After building your project, open the `registration.json` file and note that the file declares that the action uses COM activation and specifies a **clsid** value. Replace the value of the **Id** attribute in the **com:Class** element in your app package manifest file to use the generated GUID.
+After building your action provider app, open the auto-generated `registration.json` file and compare its **invocation.clsid** value with the **Id** attribute of **com:Class** in your app package manifest. If they differ, replace the manifest value with the generated GUID. The GUID shown in these examples is a placeholder; use the value generated for your project.
 
-For example, if the **clsid** value in the generated `registration.json` file is `11112222-bbbb-3333-cccc-4444dddd5555`, the updated **com:Class** element would look like the following:
+For example, if the **clsid** value in the generated `registration.json` file is `00001111-aaaa-2222-bbbb-3333cccc4444`, the updated **com:Class** element would look like the following:
 
-`<com:Class Id="11112222-bbbb-3333-cccc-4444dddd5555" DisplayName="ExampleAppActionProvider" />`
+`<com:Class Id="00001111-aaaa-2222-bbbb-3333cccc4444" DisplayName="ExampleAppActionProvider" />`
 
 ### Allowed app invokers
 
