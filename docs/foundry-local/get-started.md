@@ -1,7 +1,7 @@
 ---
 title: Get started with Foundry Local
 description: Build a C# or .NET app that runs large language models locally on Windows using the Microsoft.AI.Foundry.Local.WinML NuGet package.
-ms.date: 09/21/2026
+ms.date: 12/04/2026
 ms.topic: get-started
 dev_langs:
 - csharp
@@ -30,7 +30,7 @@ The Windows SDK can use compatible CPU, GPU, and NPU model variants. A dedicated
 > [!NOTE]
 > This quickstart uses **Phi-4 Mini**, currently the latest Microsoft Phi model available through the Foundry Local alias `phi-4-mini`. Foundry Local catalog aliases and recommended models can change as the catalog evolves.
 >
-> Phi-4 Mini is separate from **Phi Silica**, the Windows AI API model that ships with Windows. Phi Silica remains a Limited Access Feature and requires an unlock token. It is scheduled to be replaced by Aion Instruct, which won't require a Limited Access Feature token. See [Get started with Phi Silica](../apis/phi-silica.md) for access details and the transition timeline.
+> Phi-4 Mini is separate from **Phi Silica**, the Windows AI API model that ships with Windows. Phi Silica is scheduled to be replaced by Aion Instruct, which won't require a Limited Access Feature token. See [Get started with Phi Silica](../apis/phi-silica.md) for access details and the transition timeline.
 
 ### Optional: Install the Foundry Local CLI
 
