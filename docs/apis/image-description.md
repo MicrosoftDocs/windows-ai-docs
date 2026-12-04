@@ -2,7 +2,7 @@
 title: Image Description with Windows AI APIs
 description: Learn how to use the Image Description API to generate text descriptions for images using the Windows AI APIs.
 ms.topic: how-to
-ms.date: 11/17/2025
+ms.date: 12/04/2026
 dev_langs:
 - csharp
 - cpp
@@ -88,6 +88,7 @@ string response = imageDescriptionResult.Description;
 ```
 
 ```cppwinrt
+#include <string>
 #include <winrt/Microsoft.Graphics.Imaging.h>
 #include <winrt/Microsoft.Windows.AI.Imaging.h>
 #include <winrt/Microsoft.Windows.AI.ContentSafety.h>
@@ -130,7 +131,7 @@ contentFilter.ResponseMaxAllowedSeverityLevel().Violent(SeverityLevel::Medium);
 
 // Get text description.
 auto response = imageDescriptionGenerator.DescribeAsync(inputBuffer, ImageDescriptionKind::BriefDescription, contentFilter).get();
-string text = response.Description();
+std::string text = winrt::to_string(response.Description());
 ```
 
 ## See also
