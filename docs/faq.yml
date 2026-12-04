@@ -2,7 +2,7 @@
 metadata:
   title: FAQs about using AI in Windows apps
   description: "Frequently Asked Questions about using AI in Windows apps."
-  ms.date: 05/10/2026
+  ms.date: 12/04/2026
   ms.topic: faq
   ai.usage: ai-assisted
 title: Frequently Asked Questions about using AI in Windows apps
@@ -20,12 +20,12 @@ sections:
       - question: |
           Do I need a Copilot+ PC or NPU to use Windows AI features?
         answer: |
-          It depends on which feature you're using. [Windows AI APIs](./apis/index.md) require a Copilot+ PC with an NPU. [Foundry Local](/azure/ai-foundry/foundry-local/) runs on any Windows device with a DirectX 12-capable GPU — including devices without an NPU. [Windows ML](./new-windows-ml/overview.md) supports a broad range of CPUs, GPUs, and NPUs. See the [supported hardware list](./npu-devices/index.md) for details.
+          It depends on which feature you're using. Windows AI APIs such as OCR and Image Description require a Copilot+ PC with an NPU. Phi Silica also supports compatible GPUs; see the [Windows AI APIs supported hardware table](./apis/index.md#supported-hardware) and each API's requirements. [Foundry Local](./foundry-local/get-started.md) and [Windows ML](./new-windows-ml/overview.md) can run on CPU or GPU without a Copilot+ PC or NPU, depending on the model and execution provider.
 
       - question: |
           Can I use Foundry Local with my existing OpenAI SDK code?
         answer: |
-          Yes. Foundry Local exposes an OpenAI-compatible REST API. Start the local service with `foundry service start`, then point your OpenAI client at the local endpoint — your model name, messages, and streaming calls work without changes. See [Get started with Foundry Local](/azure/ai-foundry/foundry-local/get-started) for the endpoint format.
+          Yes. Foundry Local exposes an OpenAI-compatible REST API. Start the optional local server with `foundry server start`, then point your OpenAI client at the local endpoint — your model name, messages, and streaming calls work without changes. See the [Foundry Local CLI reference](/azure/foundry-local/reference/reference-cli#server-commands) for server commands and endpoint details.
 
       - question: |
           Is Foundry Local suitable for production apps, or is it still experimental?
@@ -40,7 +40,7 @@ sections:
       - question: |
           How does Foundry Local handle hardware differences across devices?
         answer: |
-          Foundry Local detects available hardware at startup and selects the best execution provider — Qualcomm NPU (QNN), any DirectX 12-capable GPU via WinML/DirectML (AMD, Intel, NVIDIA, Qualcomm), NVIDIA GPU via CUDA, or CPU fallback. You request a model by alias (for example, `phi-3.5-mini`) and Foundry Local automatically serves the hardware-optimized variant for the device. Your app code is the same across all hardware configurations.
+          Foundry Local detects available hardware at startup and selects the best execution provider — Qualcomm NPU (QNN), any DirectX 12-capable GPU via WinML/DirectML (AMD, Intel, NVIDIA, Qualcomm), NVIDIA GPU via CUDA, or CPU fallback. You request a model by alias (for example, `phi-4-mini`) and Foundry Local automatically serves the hardware-optimized variant for the device. Your app code is the same across all hardware configurations.
 
   - name: Data privacy and security
     questions:
@@ -53,7 +53,7 @@ sections:
       - question: |
           How should I handle data privacy when using Windows AI APIs?
         answer: |
-          Windows AI APIs process data locally on the device using the NPU. Input data is not sent to Microsoft servers. For guidance on responsible AI practices, consent, and transparency, see [Developing Responsible Generative AI Applications and Features on Windows](./rai.md).
+          Windows AI APIs process data locally on supported device hardware. Input data is not sent to Microsoft servers. For guidance on responsible AI practices, consent, and transparency, see [Developing Responsible Generative AI Applications and Features on Windows](./rai.md).
 
   - name: Platform and runtime
     questions:
