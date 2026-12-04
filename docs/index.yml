@@ -4,7 +4,7 @@ summary: >
   Build AI-powered Windows apps using on-device models, NPU acceleration, and cloud APIs.
   Use Windows AI APIs for built-in Copilot+ PC features like Phi Silica and OCR.
   Use Foundry Local to run open-source LLMs on-device. Use Windows ML to deploy
-  custom ONNX models with DirectML hardware acceleration. Supports C#, C++, and Python.
+  custom ONNX models with CPU, GPU, and NPU acceleration through execution providers. Supports C#, C++, and Python.
 brand: windows
 metadata:
    title: Windows AI
@@ -14,7 +14,7 @@ metadata:
      Covers Windows AI APIs, Foundry Local, Windows ML, DirectML, MCP, and AI agent development.
    ms.topic: hub-page
    ms.custom: intro-hub-or-landing
-   ms.date: 07/09/2026
+   ms.date: 12/04/2026
 
 highlightedContent:
   # itemType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | tutorial | video | whats-new
@@ -48,7 +48,7 @@ conceptualContent:
   summary: >
     Integrate AI capabilities into your Windows applications. Use Windows AI APIs for
     built-in features on Copilot+ PCs. Use Foundry Local to run open-source language models
-    locally. Use Windows ML to deploy custom ONNX models with DirectML GPU acceleration.
+    locally. Use Windows ML to deploy custom ONNX models with CPU, GPU, and NPU acceleration through execution providers.
   items:
     # Card
     - title: Windows AI APIs
@@ -102,7 +102,7 @@ conceptualContent:
         text: See more
     # Card
     - title: Windows ML
-      summary: Deploy custom ONNX machine learning models on Windows devices with DirectML hardware acceleration.
+      summary: Deploy custom ONNX machine learning models on Windows devices with CPU, GPU, and NPU acceleration through Windows ML execution providers.
       links:
         - url: /windows/ai/new-windows-ml/overview
           itemType: overview
