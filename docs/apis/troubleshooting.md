@@ -1,7 +1,7 @@
 ---
 title: Windows API troubleshooting
 description: Troubleshooting Windows AI API configuration, features, and functionality
-ms.date: 11/27/2026
+ms.date: 12/04/2026
 ms.topic: overview
 no-loc: [Windows AI APIs, APIs, Foundry Toolkit, Studio Effects, Recall, Text Recognition, ONNX Runtime]
 ---
@@ -70,7 +70,7 @@ If Phi Silica does not appear to be working on your system, there are a few thin
    1. Open the Feedback Hub app (Windows key + F).
    1. Sign in with your preferred account.
    1. Enter bug details in section 1 (prefix the bug title with "[Windows AI APIs]").
-   1. In section 2, click **Problem**, select **Developer Platform** from the first drop down, and then select **Windows AI Foundry** from the second drop down.
+   1. In section 2, click **Problem**. For Microsoft Foundry on Windows issues, select **Developer Platform** and the subcategory that matches the affected feature. See [Understand feedback categories and diagnostics](/windows-insider/feedback-categories) for guidance.
    1. Section 3 will display any existing feedback that is similar to yours. If existing feedback is not found, select **New feedback** and click **Next**.
    1. In section 4 you can:
       1. Click **Recreate my problem**, then click **Start recording**, run AI Dev Gallery, reproduce the issue, stop recording.

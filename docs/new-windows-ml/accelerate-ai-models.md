@@ -1,7 +1,7 @@
 ---
 title: Accelerate AI models with Windows ML
 description: Learn how Windows ML accelerates ONNX model inference on NPUs, GPUs, and CPUs through hardware-tuned execution providers.
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 ms.topic: overview
 ---
 
@@ -13,7 +13,7 @@ Windows ML accelerates inference across NPUs, GPUs, and CPUs by pairing the ONNX
 > When your app targets an EP, **Windows ML highly recommends pre-compiling your model** and caching the result. Pre-compiling turns a multi-second (or even multi-minute) cold start into a one-time cost. See [Model compilation and caching](model-compilation.md) for guidance on when to pre-compile, how to pre-compile, and where compiled artifacts are cached per device.
 
 > [!NOTE]
-> You're still responsible for optimizing your models for different hardware. Windows ML handles execution provider distribution, not model optimization. See [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) and the [ONNX Runtime Tutorials](https://onnxruntime.ai/docs/tutorials/) for more info on optimization.
+> You're still responsible for optimizing your models for different hardware. Windows ML handles execution provider distribution, not model optimization. See [Foundry Toolkit for Visual Studio Code](https://code.visualstudio.com/docs/intelligentapps/modelconversion) and the [ONNX Runtime Tutorials](https://onnxruntime.ai/docs/tutorials/) for more info on optimization.
 
 ## What is an execution provider?
 
