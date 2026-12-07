@@ -1,7 +1,7 @@
 ---
 title: Image Classification with PyTorch and Windows ML
 description: Learn the steps to create a ML model using PyTorch, export it to ONNX, and deploy it in a local app
-ms.date: 6/28/2024
+ms.date: 12/07/2026
 ms.topic: article
 keywords: windows 10, uwp, windows machine learning, winml, windows ML, tutorials, pytorch
 ---
@@ -34,12 +34,15 @@ In this tutorial, we'll create a machine learning image classification applicati
 
 ## Prerequisites for PyTorch - model training:
 
-PyTorch is supported on the following Windows distributions: 
+For this tutorial, use a 64-bit Windows 10 or later test machine or virtual machine with the legacy environment described in [Install and configure PyTorch](pytorch-installation.md):
 
-* Windows 7 and greater. Windows 10 or greater recommended. 
-* Windows Server 2008 r2 and greater 
+* Python 3.8, installed with the archived Anaconda distribution specified in the installation steps.
+* The CPU-only PyTorch 1.7.1 packages pinned in the installation steps.
 
-To use Pytorch on Windows, you must have Python 3.x installed. Python 2.x is not supported. 
+A GPU and CUDA aren't required for these steps. CUDA training requires a compatible CUDA-enabled PyTorch build, NVIDIA GPU, and driver; GPU setup isn't covered by this tutorial. The CPU-only configuration is a tutorial choice, not a general restriction on PyTorch.
+
+> [!IMPORTANT]
+> [Python 3.8 is no longer supported](https://devguide.python.org/versions/). Use this legacy environment only to reproduce the tutorial, not for production. For new projects, follow the [current PyTorch installation guidance](https://pytorch.org/get-started/locally/) and use the Windows and Python versions supported by the PyTorch release you choose. Don't substitute a newer Python or PyTorch release and assume that the later training and ONNX export steps are compatible.
 
 ## Prerequisites for Windows ML app deployment
 
