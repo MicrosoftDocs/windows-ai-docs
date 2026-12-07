@@ -179,7 +179,7 @@ await streamingRecognition.StopContinuousRecognitionAsync();
 
 - [Whisper via Foundry Local](/azure/ai-foundry/foundry-local/how-to/how-to-transcribe-audio) (Windows 10+, new model, *performance varies, not available on all devices*)
 - [Speech Recognition via Windows SDK](/windows/apps/develop/input/speech-recognition) (Windows 10+, older model, but available on all devices)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
 
 ---
 

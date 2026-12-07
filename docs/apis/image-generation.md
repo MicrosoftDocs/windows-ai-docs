@@ -330,4 +330,4 @@ See [Responsible Generative AI Development on Windows](/windows/ai/rai) for best
 
 - [API ref for AI imaging features](/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging)
 - [Explore and export samples with AI Dev Gallery](../ai-dev-gallery/index.md)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)

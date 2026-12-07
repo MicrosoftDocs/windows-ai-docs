@@ -117,13 +117,12 @@ private async void DoScaleImage(double scale)
 ## Build and run the sample
 
 1. Clone the [WindowsAppSDK-Samples](https://github.com/microsoft/WindowsAppSDK-Samples) repo.
-1. Switch to the "release/experimental" branch.
-1. Navigate to the [Samples/WindowsAIFoundry/cs-maui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry/cs-maui) folder.
-1. Open MauiWindowsAISample.sln in Visual Studio 2022.
-1. Ensure the debug toolbar has "Windows Machine" set as the target device.
-1. Press F5 or select "Start Debugging" from the Debug menu to run the sample (the sample can also be run without debugging by selecting "Start Without Debugging" from the Debug menu or Ctrl+F5).
+2. Navigate to the [Samples/WindowsAIFoundry/cs-maui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-maui) folder.
+3. Open MauiWindowsAISample.sln in Visual Studio 2022.
+4. Ensure the debug toolbar has "Windows Machine" set as the target device.
+5. Press F5 or select "Start Debugging" from the Debug menu to run the sample (the sample can also be run without debugging by selecting "Start Without Debugging" from the Debug menu or Ctrl+F5).
 
 ## See also
 
 - [Explore and export samples with AI Dev Gallery](../ai-dev-gallery/index.md)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)

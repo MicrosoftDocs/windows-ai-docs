@@ -236,4 +236,4 @@ If you need to target a specific execution provider instead of using Windows ML'
 - [Get started with AI on Windows](../overview.md)
 - [Generative AI with ONNX Runtime](https://onnxruntime.ai/docs/genai/)
 - [AI Dev Gallery](https://github.com/microsoft/ai-dev-gallery/)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)

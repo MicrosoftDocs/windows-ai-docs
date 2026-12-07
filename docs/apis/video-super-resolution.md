@@ -328,7 +328,7 @@ Next, a [Direct3DSurface](/uwp/api/windows.graphics.directx.direct3d11.idirect3d
 
 The following example processes a [SoftwareBitmap](/uwp/api/windows.graphics.imaging.softwarebitmap) with `ScaleImageBuffer`, doubling the input width and height. The output stride and buffer capacity use these larger dimensions. The helper methods convert the bitmap to a BGR8 `ImageBuffer` and convert the output to BGRA8 for display. If your frames already reside in D3D11 textures, prefer `Scale` rather than converting them to an intermediate buffer.
 
-The example code in this article is based on the VSR component of the [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+The example code in this article is based on the VSR component of the [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
 
 ```csharp
     public SoftwareBitmap ScaleVideoFrame(SoftwareBitmap inputFrame)
@@ -442,4 +442,4 @@ The default `FaceFocused` scenario is designed for video calling, conferencing, 
 
 - [Device selection and performance](video-super-resolution-device-selection.md)
 - [Explore and export samples with AI Dev Gallery](../ai-dev-gallery/index.md)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)

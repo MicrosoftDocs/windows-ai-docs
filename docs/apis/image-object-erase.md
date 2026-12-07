@@ -77,4 +77,4 @@ Windows::Graphics::Imaging::SoftwareBitmap buffer =
 - [AI Imaging overview](imaging.md)
 - [Image Object Extractor](image-object-extractor.md) - Use this to generate masks for objects you want to remove
 - [AI Dev Gallery](https://github.com/microsoft/ai-dev-gallery/)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)

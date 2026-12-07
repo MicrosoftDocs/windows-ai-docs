@@ -50,7 +50,7 @@ The way the underlying AI model reaches a device depends on the API:
 - **Video Super Resolution** — Apps use the SDK's deployment model for required runtime and model assets. Readiness calls are optional capability checks, not model downloads or device preparation, and don't guarantee successful creation or frame processing. See [Create a VideoScaler session](video-super-resolution.md#create-a-videoscaler-session).
 - **Speech Recognition** — On Copilot+ PCs the model is **preinstalled** on the NPU. On CPU-only devices the model is **not** preinstalled — it is downloaded on demand the first time your app calls `EnsureReadyAsync`, and users can later remove it at **Settings** > **System** > **AI Components**. Apps should check `GetReadyState` first and show a consent dialog before triggering the download on CPU. See [Speech Recognition — Model availability and download](speech-recognition.md#model-availability-and-download) for the recommended UX pattern.
 
-See the [Windows AI APIs with WinUI sample app](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry/cs-winui) for how to use Microsoft Foundry on Windows with WinUI.
+See the [Windows AI APIs with WinUI sample app](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) for how to use Microsoft Foundry on Windows with WinUI.
 
 ### SDK and Windows availability
 
@@ -188,4 +188,4 @@ When adding model-powered features, review [Responsible Generative AI Developmen
 ## See also
 
 - [Explore and export samples with AI Dev Gallery](../ai-dev-gallery/index.md)
-- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/experimental/Samples/WindowsAIFoundry)
+- [Windows AI API samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
