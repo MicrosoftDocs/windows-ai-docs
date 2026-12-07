@@ -4,7 +4,7 @@ description: Learn how the experimental CGC backend in Windows ML 2.9 compiles m
 author: andrewleader
 ms.author: aleader
 ms.topic: concept-article
-ms.date: 11/20/2026
+ms.date: 12/07/2026
 ---
 
 # The CGC backend in Windows ML
@@ -39,7 +39,7 @@ The models that the Windows ML samples use are part of this list, so the samples
 
 CGC is currently experimental, and only supports GPUs right now. We have validated CGC across various Windows IHVs, but for the best performance and support, we recommend testing against NVIDIA GPUs with the latest drivers during the initial experimental release.
 
-For NVIDIA GPUs, install the [NVIDIA GeForce 621.24 driver](https://www.nvidia.com/en-us/drivers/details/285321/) (or the equivalent 621.24 driver for RTX Spark).
+For NVIDIA GPUs, install the [NVIDIA GeForce Game Ready 621.47 driver](https://www.nvidia.com/en-us/drivers/details/288950/) (or the equivalent [621.47 driver for RTX Spark](https://www.nvidia.com/en-us/drivers/details/288952/)).
 
 ## Ways to use the CGC backend
 
