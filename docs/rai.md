@@ -1,7 +1,7 @@
 ---
 title: Responsible Generative AI Development on Windows
 description: Learn responsible development practices for Windows applications and features that use generative models and on-device content safety.
-ms.date: 10/01/2026
+ms.date: 12/08/2026
 ms.topic: overview
 ---
 
@@ -19,6 +19,19 @@ Every team at Microsoft follows [core principles and practices](https://www.micr
 
 Standards are the foundation of governance and compliance processes. Microsoft has developed our own [Responsible AI Standard,](https://www.microsoft.com/en-us/ai/responsible-ai-resources) including [six principles](https://www.microsoft.com/ai/principles-and-approach) that you can use as a starting point to develop your guidelines for responsible AI. We recommend you build AI principles into your development lifecycle end to end, as well as into your processes and workflows for compliance with laws and regulations across privacy, security, and responsible AI. This spans from early assessment of each AI feature, using tools like the [AI Fairness Checklist](https://www.microsoft.com/en-us/research/publication/co-designing-checklists-to-understand-organizational-challenges-and-opportunities-around-fairness-in-ai/) and [Guidelines for Human-AI Interaction - Microsoft Research,](https://www.microsoft.com/research/project/guidelines-for-human-ai-interaction/) to monitoring and review of AI benchmarks, testing and processes using tools like a [Responsible AI scorecard](/azure/machine-learning/concept-responsible-ai-scorecard), to public documentation into your AI features' capabilities and limitations and user disclosure and controls -- notice, consent, data
 collection and processing information, etc. -- in keeping with applicable privacy laws, regulatory requirements, and policies.
+
+### Keep agents under human control
+
+If your app uses an AI agent to access data or take actions, separate the model's ability to propose an action from the authority to perform it. Apply these recommendations whether the model runs on the device or in a cloud service:
+
+- **Identify and authorize the agent:** Use a distinct agent identity and explicit, least-privilege permissions where your platform supports them. Enforce access to data, tools, and credentials in application or service code outside the model. Recheck authorization for each operation; don't treat a model-generated request as permission.
+- **Treat content as untrusted:** Validate user input, retrieved documents, tool responses, and model-generated arguments before using them. Content filters, system prompts, and prompt delimiters aren't authorization boundaries and don't prevent every prompt-injection attempt.
+- **Require meaningful approval:** For consequential actions, such as deleting files or sending sensitive information, show the proposed action and its scope to an authorized person before execution. Bind approval to that operation and its arguments; request approval again if they change. Resource-access consent isn't blanket approval for subsequent actions.
+- **Limit delegated authority:** Give agents only the resources and capabilities needed for the task. Don't let an agent grant itself additional permissions or bypass application policy in response to instructions in a prompt or tool result.
+
+For Windows-specific boundaries and limitations, see [MCP server containment](mcp/servers/mcp-containment.md). For action-provider responsibilities, see [Responsible AI and safety for App Actions](app-actions/actions-rai-safety.md).
+
+These engineering recommendations align with Microsoft's December 2026 [AI safety announcement](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) and its linked white paper. The announcement also proposes changes to public policy. Don't interpret those proposals as newly enacted legal requirements or as universal government-evaluation, customer-verification, or incident-reporting requirements for Windows apps. Determine applicable obligations for your deployment with your legal and compliance teams.
 
 ## Map - Identify risk
 
@@ -125,9 +138,15 @@ Recommendations for mitigating AI risks include:
 
 - **Phased delivery**: Roll out your AI solution slowly to handle incoming reports and concerns.
 
-- **Incident response plan**: For every high-priority risk, evaluate what will happen and how long it will take to respond to an incident, and what the response process will look like.
+- **Incident response plan**: For every high-priority risk, define who can intervene, how to contain the incident, how quickly to respond, and how to communicate with affected users. After an incident or near miss, update your threat model, evaluations, access controls, and safeguards. Determine reporting obligations separately with your legal and compliance teams.
 
-- **Ability to turn feature or system off**: Provide functionality to turn the feature off if an incident is about to or has occurred that requires pausing the functionality to avoid further harm.
+- **Ability to turn a feature or system off**: Provide a way to disable an affected generative AI feature or system during an incident to prevent further harm, whether or not it uses an agent.
+
+- **Independently enforceable agent intervention**: Provide a way for authorized operators to pause, constrain, isolate, or stop agent activity outside the model's control. For high-consequence systems, design this safety brake as a backstop if other safeguards fail. Don't rely on asking the model to stop or on closing its user interface. Define how you handle in-flight operations; cancellation doesn't necessarily reverse an action that has already completed.
+
+- **Audit consequential activity**: Record the acting identity, authorization and approval decisions, affected resources, tool operations, outcomes, and interventions. Protect records against unauthorized changes, and use access controls, data minimization, and retention limits appropriate to your privacy commitments. Don't record credentials or unnecessary sensitive prompt and response content.
+
+- **Test control failures**: In a non-production environment, test denied permissions, revoked access, prompt-injection attempts, canceled approvals, and unavailable services. Verify that intervention prevents further unauthorized actions, including queued or retried operations, and that failures don't silently broaden permissions. Repeat relevant evaluations when models, tools, permissions, or workflows change.
 
 - **User access controls/blocking**: Develop a way to block users who are misusing a system.
 

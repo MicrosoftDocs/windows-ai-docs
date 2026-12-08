@@ -1,7 +1,7 @@
 ---
 title: Quickstart MCP host on Windows
 description: Get started quickly with Model Context Protocol (MCP) on Windows for a host
-ms.date: 08/12/2025
+ms.date: 12/08/2026
 ms.topic: quickstart
 keywords: MCP, Model Context Protocol, Windows, quickstart, tutorial
 no-loc: [Model Context Protocol, MCP, Windows AI Foundry]
@@ -58,6 +58,9 @@ const servers = JSON.parse(stdout);
 
 Connect to one of the available MCP servers by getting the command and arguments from the JSON returned in the previous step. Create a `StdioClientTransport`, passing in the command and arguments. Create a new `Client` object. Call **connect** to connect to the MCP server.
 
+> [!IMPORTANT]
+> The following excerpt launches the configured executable directly through `StdioClientTransport`. Discovering its configuration through `odr.exe` doesn't establish that this launch runs in a Windows agent session. Don't assume that the agent-session containment and file-consent rules apply to this direct-launch path.
+
 ```js
 const command = server.manifest?.server?.mcp_config?.command;
 const args = server.manifest?.server?.mcp_config?.args || [];
@@ -99,7 +102,9 @@ const tools = toolsResponse.tools || [];
 
 ## Calling a tool
 
-Each MCP tool has a name and an optional set of parameters. The `gatherToolParameters` function in the sample will help gather input parameters, and then you can call the tool directly:
+Each MCP tool has a name and an optional set of parameters. Before executing a tool in your application, validate its arguments and enforce your application's authorization policy outside the model. Tool discovery and a model's choice of tool don't authorize an operation. For consequential actions, show the affected resources and arguments to an authorized user and obtain approval before execution.
+
+The `gatherToolParameters` function in the sample helps gather input parameters. The following excerpt demonstrates the protocol call, not a complete authorization or approval implementation:
 
 ```js
 const parameters = await gatherToolParameters(tool); // This function is from the sample code
@@ -110,6 +115,14 @@ const result = await client.callTool({
 });
 ```
 
+
+### Apply containment and consent boundaries
+
+Review [MCP server containment](servers/mcp-containment.md) before choosing how to launch a server. Don't assume that directly launching an executable provides the same protections as contained, Windows-mediated execution. In the current Windows preview described there, MCP bundles and unpackaged servers can't run contained in an agent session. Don't reduce agent-connector protections to make a production workflow work.
+
+For servers running in a Windows agent session, file-access consent is granted to the host, not individually to each server used by that host. This agent-session consent rule doesn't describe every launch path, including the direct-launch excerpt above. Resource-access consent doesn't replace authorization for each tool operation or approval for a consequential action. Back-end services must still authenticate callers and authorize access.
+
+Test denied or revoked access, canceled approvals, and retry behavior with non-production data. See [Test through the intended agent host](servers/test-mcp-server.md#test-through-the-intended-agent-host) and [Keep agents under human control](../rai.md#keep-agents-under-human-control) for additional guidance, including audit records and intervention outside the model's control.
 
 ## Next Steps
 
