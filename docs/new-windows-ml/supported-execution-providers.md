@@ -3,7 +3,7 @@ title: Windows ML execution providers
 description: Learn which ONNX Runtime execution providers are available in Windows ML for accelerating local AI models across Windows PCs, and see their release history.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 11/20/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ---
 
@@ -36,7 +36,7 @@ The following execution providers are available to developers using [Microsoft.W
 | [OpenVINO](#openvino-intel) | `OpenVINOExecutionProvider` | Intel |
 | [QNN](#qnn-qualcomm) | `QNNExecutionProvider` | Qualcomm |
 | [VitisAI](#vitisai-amd) | `VitisAIExecutionProvider` | AMD |
-| [WebGPU (Experimental)](#webgpu-experimental) | `WebGpuExecutionProvider` | Microsoft |
+| [WebGPU](#webgpu) | `WebGpuExecutionProvider` | Microsoft |
 | [MIGraphX (Deprecated)](#migraphx-amd) | `MIGraphXExecutionProvider` | AMD |
 
 ### [Windows ML 1.8.x](#tab/winml1-8)
@@ -112,19 +112,19 @@ The AMD GPU Execution Provider (`AMDGPUExecutionProvider`) enables hardware-acce
 * **License terms**: See [VitisAI](./third-party-notices.md#execution-provider-licenses) in Windows ML third-party notices.
 * **Version and release history**: [Windows ML Execution Provider Releases](https://github.com/microsoft/WindowsML/wiki/Windows-ML-Execution-Provider-Releases)
 
-### WebGPU (experimental)
+### WebGPU
 
 > [!IMPORTANT]
-> WebGPU EP is **experimental** and requires installing experimental NuGet packages. It is not available in Windows ML 1.8.x. For full usage details, see [WebGPU EP](./webgpu-ep.md).
+> Starting with Windows ML 2.5.96, WebGPU EP is no longer experimental and is included when you call `EnsureAndRegisterCertifiedAsync()`. It is not available in Windows ML 1.8.x. For usage details and recommendations, see [WebGPU EP](./webgpu-ep.md).
 
 * **EpName**: `"WebGpuExecutionProvider"`
 * **Package family name**: `Microsoft.WinML.ONNX.WebGPU.EP.2`
-* **Minimum required [Microsoft.Windows.AI.MachineLearning](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning) version**: [`2.4.66-preview`](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.4.66-preview)
+* **Minimum required [Microsoft.Windows.AI.MachineLearning](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning) version**: [`2.5.96`](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.96)
 * **Requirements**:
   * Any DirectX 12–capable GPU with up-to-date drivers (roughly 11th-gen Intel integrated graphics or NVIDIA Turing-class and newer recommended)
 * **Documentation**: [WebGPU EP](./webgpu-ep.md)
 * **Support**: [Support](https://github.com/microsoft/WindowsML/issues)
-* **License terms**: See [WebGPU (experimental)](./third-party-notices.md#execution-provider-licenses) in Windows ML third-party notices.
+* **License terms**: See [WebGPU](./third-party-notices.md#execution-provider-licenses) in Windows ML third-party notices.
 * **Version and release history**: [Windows ML Execution Provider Releases](https://github.com/microsoft/WindowsML/wiki/Windows-ML-Execution-Provider-Releases)
 
 <details><summary><strong>Version and release history</strong></summary>

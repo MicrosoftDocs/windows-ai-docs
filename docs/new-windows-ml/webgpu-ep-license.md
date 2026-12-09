@@ -1,15 +1,15 @@
 ---
 title: Windows ML WebGPU execution provider license
-description: Read the Microsoft Software License Terms governing the experimental Windows ML WebGPU execution provider runtime package.
+description: Read the Microsoft Software License Terms governing the Windows ML WebGPU execution provider runtime package and its distribution.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 07/28/2026
+ms.date: 12/08/2026
 ms.topic: reference
 ---
 
 # Windows ML WebGPU execution provider license
 
-The experimental Windows ML WebGPU execution provider (WebGPU EP) MSIX package is governed by the following Microsoft Software License Terms. This license is in addition to the [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) that also applies to the package. For an overview of the WebGPU EP and its licensing, see [Windows ML WebGPU execution provider (experimental)](./webgpu-ep.md).
+The Windows ML WebGPU execution provider (WebGPU EP) MSIX package is governed by the following Microsoft Software License Terms. This license is in addition to the [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) that also applies to the package. For an overview of the WebGPU EP and its licensing, see [Windows ML WebGPU execution provider](./webgpu-ep.md).
 
 ```text
 MICROSOFT SOFTWARE LICENSE TERMS

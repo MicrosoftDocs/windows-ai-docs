@@ -1,7 +1,7 @@
 ---
 title: Install Windows ML execution providers
 description: Learn how to download and install Windows ML execution providers for hardware-optimized inference.
-ms.date: 05/30/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ---
 
@@ -19,6 +19,8 @@ Once installed, you'll need to [Register Windows ML EPs](./register-execution-pr
 ## Install all compatible EPs
 
 The simplest option is to call `EnsureAndRegisterCertifiedAsync()`, which downloads and installs all EPs available to your user's device, and then registers them all with the ONNX Runtime in a single call. If your app needs more control over provider discovery, downloads, or registration, see [Find all compatible EPs](#find-all-compatible-eps) and [Install a specific EP](#install-a-specific-ep) below.
+
+Starting with Windows ML 2.5.96, this method also downloads, installs, and registers [WebGPU EP](./webgpu-ep.md) on compatible devices.
 
 > [!NOTE]
 > On first run, this method can take multiple seconds or even minutes depending on network speed and the EPs that need to be downloaded.

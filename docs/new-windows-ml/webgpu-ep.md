@@ -1,25 +1,23 @@
 ---
-title: Windows ML WebGPU execution provider (experimental)
-description: Learn how to use the experimental Windows ML WebGPU execution provider to run ONNX models across a wide range of GPUs.
+title: Windows ML WebGPU execution provider
+description: Learn how to use the Windows ML WebGPU execution provider to run ONNX models across a wide range of GPUs with Windows ML 2.5.96 or later.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 08/05/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ---
 
-# Windows ML WebGPU execution provider (experimental)
+# Windows ML WebGPU execution provider
 
 > [!IMPORTANT]
-> WebGPU EP is an **experimental** execution provider. It requires installing experimental NuGet packages and is not yet recommended for performance-critical production scenarios. APIs and behavior may change in future releases.
-> 
-> For production, the recommended approach remains using Windows ML with vendor-specific EPs for premium hardware and falling back to DirectML for broad compatibility. The WebGPU EP is advised only for experimental or special-case scenarios once thoroughly tested.
+> The recommended approach remains using Windows ML with vendor-specific EPs for premium hardware and falling back to DirectML for broad compatibility. The WebGPU EP is advised only for special-case scenarios once thoroughly tested.
 
-The Windows ML WebGPU execution provider (WebGPU EP) is an experimental GPU execution provider that uses the [WebGPU standard](https://www.w3.org/TR/webgpu/) (via DirectX 12) to run ONNX models across a wide range of GPUs.
+The Windows ML WebGPU execution provider (WebGPU EP) is a GPU execution provider that uses the [WebGPU standard](https://www.w3.org/TR/webgpu/) (via DirectX 12) to run ONNX models across a wide range of GPUs. Starting with Windows ML 2.5.96, WebGPU EP is no longer experimental and is included when you call `EnsureAndRegisterCertifiedAsync()`.
 
 > [!TIP]
 > WebGPU EP is provided by ONNX Runtime. For provider-specific behavior, configuration options, and operator support, see the [ONNX Runtime WebGPU Execution Provider documentation](https://onnxruntime.ai/docs/execution-providers/WebGPU-ExecutionProvider.html).
 
-In Windows ML, the primary and recommended GPU path is the IHV-specific execution provider for your hardware, such as MIGraphX or VitisAI for AMD, NvTensorRtRtx for NVIDIA, or OpenVINO for Intel. DirectML is available as a fallback for broad compatibility on Windows 11 24H2 and later, but is in maintenance mode. WebGPU EP is an experimental alternative intended only for the scenarios described below at this time.
+In Windows ML, the primary and recommended GPU path is the IHV-specific execution provider for your hardware, such as MIGraphX or VitisAI for AMD, NvTensorRtRtx for NVIDIA, or OpenVINO for Intel. DirectML is available as a fallback for broad compatibility on Windows 11 24H2 and later, but is in maintenance mode. WebGPU EP is an alternative intended only for the scenarios described below.
 
 WebGPU EP is compatible with almost all DirectX 12–capable GPUs.
 
@@ -52,7 +50,7 @@ Consider enabling WebGPU EP in specific scenarios:
 
 Before enabling WebGPU EP, be aware of the following limitations:
 
-- **Performance**: WebGPU EP is an early-stage provider and not yet recommended for performance-critical or ultra-optimized workloads. Large-scale inference pipelines that demand maximum throughput should continue to use vendor EPs or DirectML.
+- **Performance**: WebGPU EP is not recommended for performance-critical or ultra-optimized workloads. Large-scale inference pipelines that demand maximum throughput should continue to use vendor EPs or DirectML.
 
 - **Precision support**: WebGPU EP currently supports FP32/FP16 inferencing and INT4/INT8 quantization for LLMs. Quantized non-LLM INT8 models are not supported on the WebGPU path: such models will run in higher precision or may fall back to CPU, negating performance benefits.
 
@@ -67,14 +65,13 @@ Before enabling WebGPU EP, be aware of the following limitations:
 To use WebGPU EP, you need:
 
 - **Windows 11, version 24H2 (build 26100) or later**. Windows ML execution providers are supported only on 24H2 and above.
-- The experimental versions of the Windows ML NuGet packages installed in your project.
-
-> [!NOTE]
-> Install the experimental [Microsoft.Windows.AI.MachineLearning](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning) NuGet package, version [`2.4.66-preview`](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.4.66-preview) or later. Check the [Windows ML release notes](./versioning.md) for the latest experimental package information.
+- The [Microsoft.Windows.AI.MachineLearning](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning) NuGet package, version [`2.5.96`](https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.96) or later, installed in your project. Check the [Windows ML release notes](./versioning.md) for the latest package information.
 
 ## Enable WebGPU EP
 
-To use WebGPU EP, enumerate the available providers, install and register WebGPU EP explicitly, bind it to a session, and unregister it when you're done. Calling `EnsureAndRegisterCertifiedAsync()` does **not** install WebGPU EP, so you must perform these steps yourself. The following example shows the full sequence; the steps are explained in [Understand the steps](#understand-the-steps) after the code.
+Starting with Windows ML 2.5.96, calling `EnsureAndRegisterCertifiedAsync()` downloads, installs, and registers WebGPU EP along with the other certified EPs compatible with the device. See [Install all compatible EPs](./initialize-execution-providers.md#install-all-compatible-eps).
+
+If you want to install and register only WebGPU EP, enumerate the available providers, install and register WebGPU EP explicitly, bind it to a session, and unregister it when you're done. The following example shows this explicit sequence; the steps are explained in [Understand the steps](#understand-the-steps) after the code. The Python example uses explicit registration with the Python ONNX Runtime environment.
 
 > [!NOTE]
 > The WebGPU EP is registered under the name `WebGpuExecutionProvider`. This is the value returned by `ExecutionProvider.Name` and used as the ONNX Runtime `EpName`.
@@ -237,10 +234,10 @@ ort.unregister_execution_provider_library(WEBGPU_EP_NAME)
 
 ### Understand the steps
 
-The preceding example separates the download, install, and registration stages that WebGPU EP requires:
+The preceding example separates the download, install, and registration stages instead of using `EnsureAndRegisterCertifiedAsync()`:
 
-- **Enumerate**: `FindAllProviders()` lists the providers available on the device. WebGPU EP appears in the list only when the experimental package is installed.
-- **Download and install**: `EnsureReadyAsync()` downloads the EP package if it isn't already present and installs it locally. This is the step that `EnsureAndRegisterCertifiedAsync()` skips for WebGPU EP, so you must call it explicitly.
+- **Enumerate**: `FindAllProviders()` lists the providers available on the device.
+- **Download and install**: `EnsureReadyAsync()` downloads the EP package if it isn't already present and installs it locally. Starting with Windows ML 2.5.96, `EnsureAndRegisterCertifiedAsync()` also performs this step for WebGPU EP.
 - **Register**: `TryRegister()` registers the installed EP library with ONNX Runtime so that a session can select it. After registration, `GetEpDevices()` returns the available EP devices. An *EP device* (`OrtEpDevice`) represents an execution provider paired with a specific hardware device it can run on. It identifies both the provider (through its `EpName`) and the underlying hardware device, rather than a hardware device on its own. Select the EP device whose `EpName` matches WebGPU EP, then bind it to your session options.
 - **Unregister**: `UnregisterExecutionProviderLibrary()` removes the registration before the environment is torn down.
 

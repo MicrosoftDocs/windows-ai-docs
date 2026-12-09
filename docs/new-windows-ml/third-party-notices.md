@@ -3,7 +3,7 @@ title: Windows ML third-party notices
 description: Review the third-party software licenses that apply to Windows ML execution providers and optional runtime components like Llama.cpp and CUDA.
 author: andrewleader
 ms.author: aleader
-ms.date: 10/05/2026
+ms.date: 12/08/2026
 ms.topic: reference
 ---
 
@@ -22,7 +22,7 @@ The following license terms apply to the execution providers described in [Windo
 | OpenVINO | Intel | [Intel OBL Distribution Commercial Use License Agreement v2025.02.12](https://cdrdv2.intel.com/v1/dl/getContent/849090?explicitVersion=true) |
 | QNN | Qualcomm | To view the QNN License, [download the Qualcomm® Neural Processing SDK](https://www.qualcomm.com/developer/software/neural-processing-sdk-for-ai), extract the ZIP, and open the *LICENSE.pdf* file. |
 | VitisAI | AMD | [Ryzen AI Licensing Information](https://ryzenai.docs.amd.com/en/latest/licenses.html) |
-| WebGPU (experimental) | Microsoft | [WebGPU EP for Windows App SDK License](./webgpu-ep-license.md) and [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) |
+| WebGPU | Microsoft | [WebGPU EP for Windows App SDK License](./webgpu-ep-license.md) and [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) |
 
 ## Llama.cpp and GGML component licenses
 
