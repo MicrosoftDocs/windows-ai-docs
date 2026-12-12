@@ -1,7 +1,7 @@
 ---
 title: Windows API troubleshooting
 description: Troubleshooting Windows AI API configuration, features, and functionality
-ms.date: 12/04/2026
+ms.date: 12/12/2026
 ms.topic: overview
 no-loc: [Windows AI APIs, APIs, Foundry Toolkit, Studio Effects, Recall, Text Recognition, ONNX Runtime]
 ---
@@ -51,7 +51,7 @@ Ensure that you can use Phi Silica features:
 
 Enable **Developer Mode** in **Settings** > **System** > **For developers** > **Developer Mode**.
 
-Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) with the workloads and components required for developing with WinUI and the Windows App SDK. For more details, see [Required workloads and components](/windows/apps/get-started/start-here#22-required-workloads-and-components).
+Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) with the workloads and components required for developing with WinUI and the Windows App SDK. For more details, see [Install the development tools](/windows/apps/get-started/start-here#installing-the-tools).
 
 ## Debugging
 
