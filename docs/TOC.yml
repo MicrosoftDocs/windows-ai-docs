@@ -307,6 +307,8 @@ items:
             items:
               - name: Overview
                 href: ./new-windows-ml/model-distribution.md
+              - name: Optional MSIX models
+                href: ./new-windows-ml/optional-msix-models.md
               - name: Share models across apps
                 items:
                   - name: Overview

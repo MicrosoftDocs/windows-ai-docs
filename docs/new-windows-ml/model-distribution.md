@@ -4,7 +4,7 @@ description: Learn how to bundle an ONNX model with your app or download it sepa
 author: GrantMeStrength
 ms.author: jken
 ms.topic: overview
-ms.date: 09/01/2026
+ms.date: 12/14/2026
 ---
 
 # Distribute models for Windows ML
@@ -54,13 +54,17 @@ if (!File.Exists(modelPath))
 
 - **Package size**: Every install carries the full model, which increases download size and disk usage for all users, including those who might never use the feature.
 - **No download failure handling needed**: Because the model is already on disk when the app launches, you don't need retry, integrity-check, or offline-fallback logic.
-- **Optional packages**: If you want to keep the model out of the base install but still avoid writing download logic, you can ship it in an optional MSIX package that users or your app installs on demand. This keeps the base package small while avoiding a custom download path, at the cost of relying on package deployment instead of a plain download.
+- **Optional packages**: If you want to keep the model out of the base install but still avoid writing download logic, you can ship it in an optional MSIX package that users or your app installs on demand. This keeps the base package small while avoiding a custom download path, at the cost of relying on package deployment instead of a plain download. For details, see [Distribute models with optional MSIX packages](./optional-msix-models.md).
 
 ## Download the model separately
 
 Instead of bundling the model, you download it to the device separately from your app package and store it in app-local storage. This keeps your package small. The download doesn't have to happen from your running app — you can download the model from your app on first run, or have your installer download it as part of setup. Either way, you're responsible for downloading, verifying, storing, and cleaning up the file.
 
-### Implementation steps
+### Implementation steps for MSIX apps
+
+For MSIX-based apps, we recommend [distributing models with optional MSIX packages](./optional-msix-models.md).
+
+### Implementation steps for non-MSIX apps
 
 1. Host the model file (and any dependent files) at an HTTPS URL, along with its SHA-256 hash so you can verify the download.
 2. Decide when the download happens: in your installer, or from your app the first time it needs the model. Either approach uses the same download-and-verify logic.
@@ -159,6 +163,7 @@ If you're building a library or SDK that multiple independent apps depend on, an
 
 ## Next steps
 
+- [Distribute models with optional MSIX packages](./optional-msix-models.md)
 - [Share models across apps](./model-catalog/overview.md)
 - [Find or train models](./models.md)
 - [Compile models for execution providers](./model-compilation.md)
