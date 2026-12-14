@@ -1,7 +1,9 @@
 ---
 title: Register Windows ML execution providers
-description: Learn how to register installed Windows ML execution providers with ONNX Runtime for hardware-optimized inference.
-ms.date: 02/13/2026
+description: Register installed Windows ML execution providers with ONNX Runtime, distinguish catalog discovery from registration, and avoid downloads.
+author: GrantMeStrength
+ms.author: jken
+ms.date: 11/10/2026
 ms.topic: how-to
 ---
 
@@ -9,9 +11,13 @@ ms.topic: how-to
 
 After Windows ML execution providers are [installed on the device](./initialize-execution-providers.md), you need to register them before they can be used with ONNX Runtime. This page covers the registration APIs and patterns.
 
+If you already called `EnsureAndRegisterCertifiedAsync()` for this initialization, that method combines installation and registration. You can proceed to [selecting EPs for a session](./select-execution-providers.md) rather than repeating registration.
+
 ## Check registered EPs
 
 By default, only the [included execution providers](./supported-execution-providers.md#included-execution-providers) are present in ONNX Runtime. You can see what EP devices are available in ONNX Runtime by calling ONNX Runtime's `GetEpDevices()` API.
+
+Don't confuse this list with [`ExecutionProviderCatalog.FindAllProviders()`](./initialize-execution-providers.md#find-all-compatible-eps), which discovers compatible providers, including ones that aren't installed. A catalog entry doesn't mean ONNX Runtime can use the provider yet. Likewise, an entry returned by `GetEpDevices()` doesn't prove that a particular inference session uses it; configure the session as described in [Select execution providers](./select-execution-providers.md).
 
 ### [C#](#tab/csharp)
 
@@ -82,7 +88,7 @@ DmlExecutionProvider (DeviceType: GPU)
 
 ## Register all installed EPs
 
-To register all available Windows ML execution providers that are currently installed on the machine for use with ONNX Runtime, use the `RegisterCertifiedAsync()` API.
+To register compatible certified Windows ML execution providers that are already installed on the machine, use the [`RegisterCertifiedAsync()` API](/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.machinelearning.executionprovidercatalog.registercertifiedasync). Unlike `EnsureAndRegisterCertifiedAsync()`, this method doesn't download missing providers. To allow downloads instead, use the [installation workflow](./initialize-execution-providers.md#choose-an-initialization-path).
 
 ### [C#](#tab/csharp)
 
@@ -104,7 +110,7 @@ catalog.RegisterCertifiedAsync().get();
 
 ### [C/C++](#tab/c)
 
-The C APIs do not support a single `RegisterCertifiedAsync()` call. Instead, enumerate providers and register them individually using `Ort::Env::RegisterExecutionProviderLibrary()`.
+The C APIs do not support a single `RegisterCertifiedAsync()` call. Instead, enumerate providers, skip uncertified or `NotPresent` providers, and register the remaining providers individually using `Ort::Env::RegisterExecutionProviderLibrary()`. Check `NotPresent` before calling `WinMLEpEnsureReady` so that this register-only path doesn't download missing providers.
 
 ```cpp
 #include <WinMLEpCatalog.h>
@@ -128,6 +134,9 @@ BOOL CALLBACK RegisterInstalledCallback(
         return TRUE;
 
     if (info->certification != WinMLEpCertification_Certified)
+        return TRUE;
+
+    if (info->readyState == WinMLEpReadyState_NotPresent)
         return TRUE;
 
     if (FAILED(WinMLEpEnsureReady(ep)))
@@ -159,10 +168,7 @@ WinMLEpCatalogRelease(catalog);
 
 ### [Python](#tab/python)
 
-```python
-# Please DO NOT use this API. It won't register EPs to the python ort env.
-# Instead, register providers individually as shown below.
-```
+Don't use `RegisterCertifiedAsync()` to initialize Python's ONNX Runtime environment: it doesn't register EPs with that environment. Instead, use the Python examples in [Get all installed EPs](#get-all-installed-eps) and [Register an installed provider](#register-an-installed-provider).
 
 ---
 

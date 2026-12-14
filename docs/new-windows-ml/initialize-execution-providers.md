@@ -1,7 +1,9 @@
 ---
 title: Install Windows ML execution providers
-description: Learn how to download and install Windows ML execution providers for hardware-optimized inference.
-ms.date: 12/08/2026
+description: Choose how to discover, download, install, and register Windows ML execution providers before selecting them for ONNX Runtime inference.
+author: GrantMeStrength
+ms.author: jken
+ms.date: 12/14/2026
 ms.topic: how-to
 ---
 
@@ -11,14 +13,26 @@ With Windows ML, certain execution providers (EPs) are dynamically downloaded, i
 
 This page covers how to install Windows ML EPs onto a user's device using the EP catalog. For the alternative approach of bundling EPs directly in your app, see [Bring your own EPs](./bring-your-own-eps.md). To choose between these options, see [Windows ML EPs vs. bring-your-own](./windows-ml-eps-vs-bring-your-own.md).
 
-Once installed, you'll need to [Register Windows ML EPs](./register-execution-providers.md) with ONNX Runtime before using them.
+Installation makes an EP available on the device. [Registration](./register-execution-providers.md) makes it available to ONNX Runtime, and [selection](./select-execution-providers.md) configures which EP devices a session can use. Installing a provider alone doesn't select it for inference.
+
+Hardware-optimized EPs acquired through the catalog require Windows 11, version 24H2 (build 26100) or later, and compatible hardware and drivers. See [Windows ML execution providers](./supported-execution-providers.md) for requirements.
 
 > [!NOTE]
 > Windows ML EPs are downloaded by Windows when your app calls `EnsureReadyAsync()` or `EnsureAndRegisterCertifiedAsync()`. For offline, restricted-network, managed, or strict version-pinning environments, see [Bring your own EPs](./bring-your-own-eps.md) and [Windows ML EPs vs. bring-your-own](./windows-ml-eps-vs-bring-your-own.md).
 
+## Choose an initialization path
+
+| Your app needs to | Workflow |
+|---|---|
+| Download missing compatible certified EPs and register them | Call `EnsureAndRegisterCertifiedAsync()`. This combines installation and registration; you don't need a separate `RegisterCertifiedAsync()` call for the same initialization. |
+| Register certified EPs already installed on the device without downloading missing EPs | Call [`RegisterCertifiedAsync()`](./register-execution-providers.md#register-all-installed-eps). |
+| Prepare a specific EP | Discover it with `FindAllProviders()`, call `EnsureReadyAsync()`, check the result, and [register the provider](./register-execution-providers.md#register-an-installed-provider). |
+
+The combined catalog registration methods aren't a substitute for individual registration in C/C++ or Python. Follow the language-specific guidance below and in [Register Windows ML execution providers](./register-execution-providers.md).
+
 ## Install all compatible EPs
 
-The simplest option is to call `EnsureAndRegisterCertifiedAsync()`, which downloads and installs all EPs available to your user's device, and then registers them all with the ONNX Runtime in a single call. If your app needs more control over provider discovery, downloads, or registration, see [Find all compatible EPs](#find-all-compatible-eps) and [Install a specific EP](#install-a-specific-ep) below.
+The simplest option is to call `EnsureAndRegisterCertifiedAsync()`, which downloads and installs compatible certified EPs as needed, and registers them with ONNX Runtime in a single call. If your app needs more control over provider discovery, downloads, or registration, see [Find all compatible EPs](#find-all-compatible-eps) and [Install a specific EP](#install-a-specific-ep) below.
 
 Starting with Windows ML 2.5.96, this method also downloads, installs, and registers [WebGPU EP](./webgpu-ep.md) on compatible devices.
 
@@ -54,9 +68,7 @@ The C APIs do not support a single `EnsureAndRegisterCertifiedAsync()` call. Ins
 
 ### [Python](#tab/python)
 
-```python
-# Please DO NOT use this API. It won't register EPs to the python ort env.
-```
+Don't use `EnsureAndRegisterCertifiedAsync()` to initialize Python's ONNX Runtime environment: it doesn't register EPs with that environment. Instead, [install a specific EP](#install-a-specific-ep), then follow the Python example in [Register an installed provider](./register-execution-providers.md#register-an-installed-provider).
 
 ---
 
