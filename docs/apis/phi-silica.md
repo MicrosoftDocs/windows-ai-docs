@@ -11,7 +11,7 @@ dev_langs:
 # Get started with Phi Silica
 
 > [!IMPORTANT]
-> Starting with Windows App SDK 2.6.4, the Phi Silica APIs no longer require a LAF token.
+> For token-free Phi Silica access, use Windows App SDK 2.6.4 or later.
 > No Limited Access Feature (LAF) unlock call is needed. Apps using earlier SDK versions should
 > retain their existing legacy unlock flow, or upgrade to Windows App SDK 2.6.4 or later.
 > See [LAF compatibility](#laf-compatibility).

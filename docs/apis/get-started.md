@@ -2,7 +2,7 @@
 title: Get started building an app with Windows AI APIs
 description: To use Windows AI APIs, you'll first need to confirm that your PC is set up correctly.
 ms.topic: overview
-ms.date: 10/14/2026
+ms.date: 12/04/2026
 no-loc: [API, APIs]
 dev_langs:
 - csharp
@@ -14,6 +14,10 @@ dev_langs:
 Learn about the Windows AI API hardware requirements and how to configure your device to successfully build apps using the Windows AI APIs.
 
 ## Dependencies
+
+> [!NOTE]
+> For token-free Phi Silica access, use Windows App SDK 2.6.4 or later.
+> This is the token-free access baseline, not a minimum for every Windows AI API or release channel. See [LAF compatibility](phi-silica.md#laf-compatibility) and your selected API's requirements.
 
 Ensure that your PC supports Windows AI APIs and that all dependencies are installed. You can choose to do this automatically (recommended) or manually.
 
@@ -90,7 +94,7 @@ The following steps describe how to build an app that uses Windows AI APIs (sele
 
 1. Right-click the project node and select **Manage NuGet Packages...**.
 
-1. In **NuGet Package Manager**, select the latest Stable Windows App SDK version, such as *2.5.1* or later. If you need Phi Silica on GPU, check the **Include prerelease** checkbox and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
+1. In **NuGet Package Manager**, select the latest Stable Windows App SDK version, at least *2.6.4* for token-free Phi Silica access. If you need Phi Silica on GPU, check the **Include prerelease** checkbox and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
 
 1. Ensure that your build configuration is set to the appropriate architecture for your device (for example, *ARM64* or *x64*).
 
@@ -147,7 +151,7 @@ The following steps describe how to build an app that uses Windows AI APIs (sele
 
 1. In **Solution Explorer**, right-click the **Dependencies** node and select **Manage NuGet Packages...**.
 
-1. In **NuGet Package Manager**, select the latest Stable Windows App SDK version, such as *2.5.1* or later. If you need Phi Silica on GPU, check the **Include prerelease** checkbox and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
+1. In **NuGet Package Manager**, select the latest Stable Windows App SDK version, at least *2.6.4* for token-free Phi Silica access. If you need Phi Silica on GPU, check the **Include prerelease** checkbox and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
 
 1. Build and run your app.
 
@@ -202,7 +206,7 @@ For more info, see [Configure your WPF project for Windows App SDK support](/win
 
 1. In **Solution Explorer**, right-click the **Dependencies** node > **Manage NuGet Packages...**.
 
-1. In **NuGet Package Manager** > **Browse**, select the latest Stable Windows App SDK version, such as *2.5.1* or later. If you need Phi Silica on GPU, check **Include prerelease** and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
+1. In **NuGet Package Manager** > **Browse**, select the latest Stable Windows App SDK version, at least *2.6.4* for token-free Phi Silica access. If you need Phi Silica on GPU, check **Include prerelease** and select *2.2.2-experimental9 (June 2026 Experimental)* or later. Click **Install** or **Update**.
 
 1. Build and run your app.
 
@@ -220,7 +224,7 @@ For more info, see [Configure your WinForms project for Windows App SDK support]
 
     ```xml
     <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-       <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1"/>
+       <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.4"/>
     </ItemGroup>
     ```
 

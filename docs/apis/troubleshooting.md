@@ -9,7 +9,7 @@ no-loc: [Windows AI APIs, APIs, Foundry Toolkit, Studio Effects, Recall, Text Re
 # Windows AI API troubleshooting
 
 > [!IMPORTANT]
-> Starting with Windows App SDK 2.6.4, the Phi Silica APIs no longer require a LAF token.
+> For token-free Phi Silica access, use Windows App SDK 2.6.4 or later.
 > No unlock call is needed. Apps using earlier SDK versions should retain their existing legacy
 > unlock flow, or upgrade to Windows App SDK 2.6.4 or later.
 > See [LAF compatibility](phi-silica.md#laf-compatibility) for upgrade and legacy guidance.
@@ -59,8 +59,8 @@ If Phi Silica does not appear to be working on your system, there are a few thin
 
 1. Verify that you have all required models installed by going to **Settings > System > AI Components**, which shows the AI models available on the system. If the required model is not listed, go to **Settings > Windows Update** and click "Check for updates" (a restart might be required).
 
-1. Verify that your app is using a valid Windows App SDK minimum version.
-   - Stable channel: [1.8.0 (1.8.250907003)](/windows/apps/windows-app-sdk/stable-channel#version-18) or later
+1. Verify that your app is using a Windows App SDK version that meets the requirements for the feature and release channel.
+   - Stable channel, token-free Phi Silica access: [2.6.4](/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=stable#version-264) or later
    - Experimental channel (required for Phi Silica on GPU): 2.2.2-experimental9 (June 2026 Experimental) or later
 
 1. Check **Settings** > **Updates** to ensure Windows updates aren't paused.
