@@ -2,7 +2,7 @@
 title: Speech Recognition with Windows AI APIs
 description: Learn how to use the Speech Recognition API to transcribe audio from files or real-time streams using the Windows AI APIs.
 ms.topic: how-to
-ms.date: 11/25/2026
+ms.date: 12/15/2026
 dev_langs:
 - csharp
 ---
@@ -78,7 +78,7 @@ Because the speech recognition model is downloaded on demand on CPU-only devices
 
 1. Call [**GetReadyState**](/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.speech.speechrecognitionmodelfactory.getreadystate) and branch on the returned [**AIFeatureReadyState**](/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.aifeaturereadystate):
    - **`Ready`** — the model is installed; proceed.
-   - **`NotReady`** or **`EnsureNeeded`** — show your consent dialog (see below), then call `EnsureReadyAsync` only if the user agrees.
+   - **`NotReady`** — show your consent dialog (see below), then call `EnsureReadyAsync` only if the user agrees.
    - **`NotSupportedOnCurrentSystem`** — the device does not meet the requirements in [Supported hardware](#supported-hardware). Offer a fallback experience (for example, [Speech Recognition via Windows SDK](/windows/apps/develop/input/speech-recognition) or a cloud-based service) and, when appropriate, surface the hardware requirements so the user can make an informed upgrade decision.
 2. In your consent dialog, explain:
    - An optional speech recognition model will be downloaded.
@@ -92,7 +92,7 @@ Because the speech recognition model is downloaded on demand on CPU-only devices
 
 ### After the model is installed
 
-The model remains on the device until the user removes it. Users manage installed models — including the speech recognition model — at **Settings** > **System** > **AI Components**. If the user later removes the model, your app's next call to `GetReadyState` returns `NotReady` or `EnsureNeeded` and the consent + download flow should be repeated.
+The model remains on the device until the user removes it. Users manage installed models — including the speech recognition model — at **Settings** > **System** > **AI Components**. If the user later removes the model, your app's next call to `GetReadyState` returns `NotReady` and the consent + download flow should be repeated.
 
 ## Batch recognition from an audio file
 
