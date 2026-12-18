@@ -1,7 +1,7 @@
 ---
 title: Deploy your model in a Windows app with Windows ML API
 description: Deploy your image classification model in a Windows App
-ms.date: 10/14/2026
+ms.date: 12/17/2026
 ms.topic: install-set-up-deploy
 keywords: windows 10, uwp, windows machine learning, winml, windows ML, tutorials
 ---
@@ -22,7 +22,7 @@ Using our model, we'll create an app that can classify images of food. It allows
 If you've been following this tutorial so far, you should already have the necessary prerequisites for app development in place. If you need a refresher, see [the first part of this tutorial](image-classification-intro.md).
 
 > [!NOTE]
-> If you prefer to download the complete sample code, you can clone [the solution file](https://github.com/microsoft/Windows-Machine-Learning/tree/master/Samples/Tutorial%20Samples/Custom%20Vision%20and%20Windows%20ML). Clone the repository, navigate to this sample, then open the `ImageClassifierAppUWP.sln` file with Visual Studio. Then, you can skip to the [Launch the application](#Launch the application) step.
+> If you prefer to download the complete sample code, you can clone [the solution file](https://github.com/microsoft/Windows-Machine-Learning/tree/master/Samples/Tutorial%20Samples/Custom%20Vision%20and%20Windows%20ML). Clone the repository, navigate to this sample, then open the `ImageClassifierAppUWP.sln` file with Visual Studio. Then, you can skip to the [Launch the application](#launch-the-application) step.
 
 ## Create a WinML UWP (C#) 
 
