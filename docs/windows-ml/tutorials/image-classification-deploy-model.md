@@ -17,7 +17,7 @@ Once we're done, you'll have a working Image classifier WinML UWP app (C#).
 
 ## About the sample app
 
-Using our model, we'll create an app that can classify images of food. It allows you to select an image from your local device and process it by a locally stored classification ONNX model you built and trained [in the previous part](image-classification-train-model.md). The tags returned are displayed next to the image, as well as the the confidence probability of the classification.
+Using our model, we'll create an app that can classify images of food. It allows you to select an image from your local device and process it by a locally stored classification ONNX model you built and trained [in the previous part](image-classification-train-model.md). The tags returned are displayed next to the image, as well as the confidence probability of the classification.
 
 If you've been following this tutorial so far, you should already have the necessary prerequisites for app development in place. If you need a refresher, see [the first part of this tutorial](image-classification-intro.md).
 
