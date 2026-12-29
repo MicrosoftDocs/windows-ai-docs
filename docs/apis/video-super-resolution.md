@@ -4,7 +4,7 @@ description: Learn how Windows App SDK video super resolution upscales video fra
 author: GrantMeStrength
 ms.author: jken
 ms.topic: get-started
-ms.date: 12/10/2026
+ms.date: 12/29/2026
 dev_langs:
 - csharp
 - cpp
@@ -56,18 +56,15 @@ The following table describes each processing scenario. FaceFocused / Talking He
 
 #### TextFocused
 
-`TextFocused` is designed to improve the readability of text captured by a camera. Super resolution can make small or blurred characters easier to read, but it estimates fine detail and doesn't guarantee that each character is reconstructed correctly. `TextFocused` isn't intended for screen sharing or desktop UI content.
-
-> [!WARNING]
-> We don't recommend using `TextFocused` where exact characters matter, such as workflows that depend on accurate optical character recognition (OCR) or capturing legal, financial, or medical documents. Use the original source instead.
+TextFocused is designed to improve the readability of text captured by a camera. Super resolution can make small or blurred characters more friendly to the human visual system, but it estimates fine detail and doesn't guarantee that each character is reconstructed correctly. We don't recommend using it where exact characters matter, such as OCR-critical workflows or capturing legal, financial or medical documents; use the original source instead. TextFocused isn't intended for screen sharing or desktop UI content.
 
 #### Gaming
 
-`Gaming` is designed to enhance streamed gameplay video on the viewer's device. It isn't intended for in-game rendering. It can't recover detail lost to severe compression, so streams with very low bitrates or heavy compression artifacts can produce poor results. Small on-screen text, such as heads-up display (HUD) elements, scores, or chat, can be sharpened inaccurately.
+Gaming is designed to enhance streamed gameplay video on the viewer's device. It isn't intended for in-game rendering. It can't recover detail lost to severe compression, so streams with very low bitrate or heavy compression artifacts may produce poor results. Small on-screen text, such as HUD elements, scores or chat, can be sharpened inaccurately.
 
 #### Stabilization
 
-`Stabilization` is designed for live or recorded video captured by a camera and reduces unwanted camera movement; it doesn't perform super resolution. Animated content, screen recordings, and other computer-generated video are out of scope. Results can be limited with very fast motion, strong motion blur, or low light.
+Stabilization is designed for live or recorded video captured by a camera and reduces unwanted camera movement; it doesn't increase resolution. Animated content, screen recordings and other computer-generated video are out of scope. Results may be limited with very fast motion, strong motion blur or low light.
 
 ## Device selection and fallback
 
